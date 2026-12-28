@@ -1,0 +1,580 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02737B73B94EAA84E09426DF /* moe_04.wav in Resources */ = {isa = PBXBuildFile; fileRef = 5A847DCAB2E661196CD870E9 /* moe_04.wav */; };
+		073D5185C3AEBBC2E8498734 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7B0CE65333F182F76C8A5A28 /* Assets.xcassets */; };
+		07DB2A39C4EE3484A771E2DF /* moe_27.wav in Resources */ = {isa = PBXBuildFile; fileRef = 4F9C29B85EBC661579A93A3F /* moe_27.wav */; };
+		08BA44E1B1776E8F9541656B /* ProgressDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 357F428380675FF7CA152F55 /* ProgressDashboardView.swift */; };
+		0B39382C55E35CE3A876E740 /* moe_32.wav in Resources */ = {isa = PBXBuildFile; fileRef = B99FB11423E1A05E2ECD0CA9 /* moe_32.wav */; };
+		21D1DD9F3EBBDDCA091E615C /* moe_08.wav in Resources */ = {isa = PBXBuildFile; fileRef = 5A820C68667C8BFFDB8A5C62 /* moe_08.wav */; };
+		2CD0F26BE3757C431726C8D4 /* moe_07.wav in Resources */ = {isa = PBXBuildFile; fileRef = 674341310D8EAE6BB5E0EE60 /* moe_07.wav */; };
+		2F41D16747376D7E095F8A87 /* moe_17.wav in Resources */ = {isa = PBXBuildFile; fileRef = 1C82E7F0B19974461C573FD8 /* moe_17.wav */; };
+		328155764886882CC7449B51 /* moe_09.wav in Resources */ = {isa = PBXBuildFile; fileRef = 748AED4E9A83853EAFBE0F30 /* moe_09.wav */; };
+		36582950DF7A9C440A08008D /* moe_29.wav in Resources */ = {isa = PBXBuildFile; fileRef = 4E151B851CBD1F538104DF92 /* moe_29.wav */; };
+		3694F7460D20A28BBFA4C1E5 /* moe_12.wav in Resources */ = {isa = PBXBuildFile; fileRef = 70A7FA978058F50B3E112CED /* moe_12.wav */; };
+		398954B26B8DBE2CC57646BF /* moe_11.wav in Resources */ = {isa = PBXBuildFile; fileRef = 8E94ED3CAC4101C2910C1532 /* moe_11.wav */; };
+		3B229DC5066770A2C0F04A14 /* moe_19.wav in Resources */ = {isa = PBXBuildFile; fileRef = D7D9474EB118F5E2ACF6F97C /* moe_19.wav */; };
+		3DD8F43C24F4B41D5C61A095 /* moe_05.wav in Resources */ = {isa = PBXBuildFile; fileRef = FD7F6C9392ABF98A7EFA0411 /* moe_05.wav */; };
+		521D3D12F480A398A36CE29D /* moe_33.wav in Resources */ = {isa = PBXBuildFile; fileRef = 07188164AD0136B95D90419B /* moe_33.wav */; };
+		551409FFFF3D2981422DF1EB /* moe_13.wav in Resources */ = {isa = PBXBuildFile; fileRef = BD3234490ADDCB9804D30831 /* moe_13.wav */; };
+		563918C154AFF61A67FBE324 /* PronunciationGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F36F362F7C0E5FFE4A21001 /* PronunciationGuideView.swift */; };
+		5BE0EE115FFE24C6E17AB641 /* moe_14.wav in Resources */ = {isa = PBXBuildFile; fileRef = 0CF8125A65350460390987CD /* moe_14.wav */; };
+		5D4B4E0BE1343AE825573B2D /* moe_16.wav in Resources */ = {isa = PBXBuildFile; fileRef = 38ECA2CC45058A7A5DE6261A /* moe_16.wav */; };
+		5F327798C431298CDD3CEF82 /* moe_01.wav in Resources */ = {isa = PBXBuildFile; fileRef = A0E3B29424687BA50754C1A6 /* moe_01.wav */; };
+		64EB62DAEDF55D690C1B8C17 /* PracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D8DC8D0679E85F7BD36B9B3 /* PracticeView.swift */; };
+		6C78700A35CF70DD0AE4962B /* moe_28.wav in Resources */ = {isa = PBXBuildFile; fileRef = BD40D596D5C00EB400AAEF73 /* moe_28.wav */; };
+		6E695B6636B19CB5BAC9035C /* moe_21.wav in Resources */ = {isa = PBXBuildFile; fileRef = B3CCC42E92F04741169D5547 /* moe_21.wav */; };
+		6F74E83C4E611205D8BF19C3 /* moe_26.wav in Resources */ = {isa = PBXBuildFile; fileRef = B596C10D7BB911916ECDBF58 /* moe_26.wav */; };
+		7105EA6B66C5C3363C4ACC29 /* moe_20.wav in Resources */ = {isa = PBXBuildFile; fileRef = 036DB4E595A7CC6154B28118 /* moe_20.wav */; };
+		74A7FBDE237A7D735472C315 /* BopomofoCore in Frameworks */ = {isa = PBXBuildFile; productRef = 78BE1E52E89238E749BBB8C5 /* BopomofoCore */; };
+		7CDD49877FEB5C05DD551D44 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C4813B981CCCD97B6F55245 /* Theme.swift */; };
+		81DC8523E1B811D69064C95C /* moe_35.wav in Resources */ = {isa = PBXBuildFile; fileRef = 31052DAA08CF5D3A8F235A50 /* moe_35.wav */; };
+		844F6C397CA2C1E70BE063E4 /* moe_03.wav in Resources */ = {isa = PBXBuildFile; fileRef = DA7E6417D3981832DBF95A7C /* moe_03.wav */; };
+		910672337FF8BC39AD73E17D /* moe_23.wav in Resources */ = {isa = PBXBuildFile; fileRef = DE345893953DF1EFA57F2F55 /* moe_23.wav */; };
+		9E22D1157027CD25F317C4CB /* SpeechRecognitionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72239193D00C306B7C6F0224 /* SpeechRecognitionService.swift */; };
+		A18A47648950C00969944D36 /* QuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A5F19AF4177122CABE8EBD3 /* QuizView.swift */; };
+		A1EC7A48781D0D814C6B1BC9 /* StrokeCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D48B96F42388E0DB1AC8F35 /* StrokeCanvasView.swift */; };
+		A512B13733BE011E5A1B4A3B /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3716AD7D76B67B57D7EDFE3 /* HomeView.swift */; };
+		A85AF23BB34CA6858FA5376A /* moe_06.wav in Resources */ = {isa = PBXBuildFile; fileRef = 297996DAD877E09568620231 /* moe_06.wav */; };
+		A901D64D552690EFEC7894ED /* ZhuyinSyllableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BF3FB4B436415F951484398 /* ZhuyinSyllableView.swift */; };
+		B7D473904F3AC3D14B7FE617 /* PencilTouchCaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 973EBFDC140E95F872BA5C86 /* PencilTouchCaptureView.swift */; };
+		B7DA669B5E2FDACA01BCA2F3 /* moe_36.wav in Resources */ = {isa = PBXBuildFile; fileRef = 075EE5DF0F81C5D13E7651A2 /* moe_36.wav */; };
+		B86E13B95FC790E773E76762 /* moe_22.wav in Resources */ = {isa = PBXBuildFile; fileRef = 1E00D75434113DAA4959F51D /* moe_22.wav */; };
+		B9CEE451A6457F2AAD7A8EA6 /* moe_25.wav in Resources */ = {isa = PBXBuildFile; fileRef = 088DC9E13D93335EEE5F42A3 /* moe_25.wav */; };
+		C7662C856C3448CB41AA738A /* moe_31.wav in Resources */ = {isa = PBXBuildFile; fileRef = F281DEC5A9B69C5518D72ACB /* moe_31.wav */; };
+		D063B47F02EFB80BB28BC539 /* moe_24.wav in Resources */ = {isa = PBXBuildFile; fileRef = 2DEA6CE2BA9F0283C6AE6373 /* moe_24.wav */; };
+		D4BA0D155AF62EC5419D24C2 /* SpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EA9CFDD892D72A664D67A01 /* SpeechService.swift */; };
+		D807F15190B5E2D60A38BDD4 /* moe_10.wav in Resources */ = {isa = PBXBuildFile; fileRef = AA150902B0F044DDD867F1B7 /* moe_10.wav */; };
+		D82A4398C841D78E11110BA9 /* moe_18.wav in Resources */ = {isa = PBXBuildFile; fileRef = 78F6F8B4D30AEC3D39B5DA16 /* moe_18.wav */; };
+		DB21652F88B8FDDD2B78E24F /* BopomofoKidsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 601DC2BE3382AD6E0D681196 /* BopomofoKidsApp.swift */; };
+		E16B20B352A91608E47A235A /* moe_30.wav in Resources */ = {isa = PBXBuildFile; fileRef = 8E6158B46806AAD366278770 /* moe_30.wav */; };
+		E2D575DABEA0DC0E8F0A16D9 /* moe_34.wav in Resources */ = {isa = PBXBuildFile; fileRef = E99710F430EBFADBACD51371 /* moe_34.wav */; };
+		E889F4D201433A7D9ED2EE32 /* VoiceSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C710C8FEBC9083877190F84 /* VoiceSettingsView.swift */; };
+		F3D49043D2EBFF5F2BBFC470 /* moe_15.wav in Resources */ = {isa = PBXBuildFile; fileRef = 6F8099E8875722BF1387F2D1 /* moe_15.wav */; };
+		FF9CCD029FE9FFCF3728ECA7 /* moe_37.wav in Resources */ = {isa = PBXBuildFile; fileRef = DEF34F6A3E36CA87C2829A6C /* moe_37.wav */; };
+		FFD97822B704388A711C53F1 /* moe_02.wav in Resources */ = {isa = PBXBuildFile; fileRef = 0156F8CE467FE56C76155C9B /* moe_02.wav */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0156F8CE467FE56C76155C9B /* moe_02.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_02.wav; sourceTree = "<group>"; };
+		036DB4E595A7CC6154B28118 /* moe_20.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_20.wav; sourceTree = "<group>"; };
+		07188164AD0136B95D90419B /* moe_33.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_33.wav; sourceTree = "<group>"; };
+		075EE5DF0F81C5D13E7651A2 /* moe_36.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_36.wav; sourceTree = "<group>"; };
+		088DC9E13D93335EEE5F42A3 /* moe_25.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_25.wav; sourceTree = "<group>"; };
+		0A5F19AF4177122CABE8EBD3 /* QuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizView.swift; sourceTree = "<group>"; };
+		0CF8125A65350460390987CD /* moe_14.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_14.wav; sourceTree = "<group>"; };
+		1C82E7F0B19974461C573FD8 /* moe_17.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_17.wav; sourceTree = "<group>"; };
+		1E00D75434113DAA4959F51D /* moe_22.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_22.wav; sourceTree = "<group>"; };
+		1F36F362F7C0E5FFE4A21001 /* PronunciationGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PronunciationGuideView.swift; sourceTree = "<group>"; };
+		297996DAD877E09568620231 /* moe_06.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_06.wav; sourceTree = "<group>"; };
+		2DEA6CE2BA9F0283C6AE6373 /* moe_24.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_24.wav; sourceTree = "<group>"; };
+		2E96B3724E0F9C477BF02EAA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		31052DAA08CF5D3A8F235A50 /* moe_35.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_35.wav; sourceTree = "<group>"; };
+		357F428380675FF7CA152F55 /* ProgressDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressDashboardView.swift; sourceTree = "<group>"; };
+		38ECA2CC45058A7A5DE6261A /* moe_16.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_16.wav; sourceTree = "<group>"; };
+		3D8DC8D0679E85F7BD36B9B3 /* PracticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeView.swift; sourceTree = "<group>"; };
+		4BF3FB4B436415F951484398 /* ZhuyinSyllableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZhuyinSyllableView.swift; sourceTree = "<group>"; };
+		4E151B851CBD1F538104DF92 /* moe_29.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_29.wav; sourceTree = "<group>"; };
+		4F9C29B85EBC661579A93A3F /* moe_27.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_27.wav; sourceTree = "<group>"; };
+		5808E11F1E51E96659532959 /* BopomofoKids.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BopomofoKids.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A820C68667C8BFFDB8A5C62 /* moe_08.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_08.wav; sourceTree = "<group>"; };
+		5A847DCAB2E661196CD870E9 /* moe_04.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_04.wav; sourceTree = "<group>"; };
+		5C4813B981CCCD97B6F55245 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		5EA9CFDD892D72A664D67A01 /* SpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechService.swift; sourceTree = "<group>"; };
+		601DC2BE3382AD6E0D681196 /* BopomofoKidsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BopomofoKidsApp.swift; sourceTree = "<group>"; };
+		674341310D8EAE6BB5E0EE60 /* moe_07.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_07.wav; sourceTree = "<group>"; };
+		6F8099E8875722BF1387F2D1 /* moe_15.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_15.wav; sourceTree = "<group>"; };
+		70A7FA978058F50B3E112CED /* moe_12.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_12.wav; sourceTree = "<group>"; };
+		72239193D00C306B7C6F0224 /* SpeechRecognitionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRecognitionService.swift; sourceTree = "<group>"; };
+		748AED4E9A83853EAFBE0F30 /* moe_09.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_09.wav; sourceTree = "<group>"; };
+		78F6F8B4D30AEC3D39B5DA16 /* moe_18.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_18.wav; sourceTree = "<group>"; };
+		7B0CE65333F182F76C8A5A28 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7D48B96F42388E0DB1AC8F35 /* StrokeCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrokeCanvasView.swift; sourceTree = "<group>"; };
+		8E6158B46806AAD366278770 /* moe_30.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_30.wav; sourceTree = "<group>"; };
+		8E94ED3CAC4101C2910C1532 /* moe_11.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_11.wav; sourceTree = "<group>"; };
+		973EBFDC140E95F872BA5C86 /* PencilTouchCaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PencilTouchCaptureView.swift; sourceTree = "<group>"; };
+		9C710C8FEBC9083877190F84 /* VoiceSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceSettingsView.swift; sourceTree = "<group>"; };
+		A0E3B29424687BA50754C1A6 /* moe_01.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_01.wav; sourceTree = "<group>"; };
+		AA150902B0F044DDD867F1B7 /* moe_10.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_10.wav; sourceTree = "<group>"; };
+		B3CCC42E92F04741169D5547 /* moe_21.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_21.wav; sourceTree = "<group>"; };
+		B596C10D7BB911916ECDBF58 /* moe_26.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_26.wav; sourceTree = "<group>"; };
+		B99FB11423E1A05E2ECD0CA9 /* moe_32.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_32.wav; sourceTree = "<group>"; };
+		BD3234490ADDCB9804D30831 /* moe_13.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_13.wav; sourceTree = "<group>"; };
+		BD40D596D5C00EB400AAEF73 /* moe_28.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_28.wav; sourceTree = "<group>"; };
+		D7D9474EB118F5E2ACF6F97C /* moe_19.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_19.wav; sourceTree = "<group>"; };
+		DA7E6417D3981832DBF95A7C /* moe_03.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_03.wav; sourceTree = "<group>"; };
+		DE345893953DF1EFA57F2F55 /* moe_23.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_23.wav; sourceTree = "<group>"; };
+		DEF34F6A3E36CA87C2829A6C /* moe_37.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_37.wav; sourceTree = "<group>"; };
+		E99710F430EBFADBACD51371 /* moe_34.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_34.wav; sourceTree = "<group>"; };
+		F281DEC5A9B69C5518D72ACB /* moe_31.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_31.wav; sourceTree = "<group>"; };
+		F3716AD7D76B67B57D7EDFE3 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		FD7F6C9392ABF98A7EFA0411 /* moe_05.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = moe_05.wav; sourceTree = "<group>"; };
+		FF3F55C5770653C70445E967 /* BopomofoKids */ = {isa = PBXFileReference; lastKnownFileType = folder; name = BopomofoKids; path = .; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4DBF406C8910E536798DFF3E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				74A7FBDE237A7D735472C315 /* BopomofoCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		02664F068C4AAE1EE731F7CD /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F3716AD7D76B67B57D7EDFE3 /* HomeView.swift */,
+				973EBFDC140E95F872BA5C86 /* PencilTouchCaptureView.swift */,
+				3D8DC8D0679E85F7BD36B9B3 /* PracticeView.swift */,
+				357F428380675FF7CA152F55 /* ProgressDashboardView.swift */,
+				1F36F362F7C0E5FFE4A21001 /* PronunciationGuideView.swift */,
+				0A5F19AF4177122CABE8EBD3 /* QuizView.swift */,
+				7D48B96F42388E0DB1AC8F35 /* StrokeCanvasView.swift */,
+				5C4813B981CCCD97B6F55245 /* Theme.swift */,
+				9C710C8FEBC9083877190F84 /* VoiceSettingsView.swift */,
+				4BF3FB4B436415F951484398 /* ZhuyinSyllableView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		121D58327506224E10A01AFD /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				FF3F55C5770653C70445E967 /* BopomofoKids */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		4B628CC122FF21F550769F95 = {
+			isa = PBXGroup;
+			children = (
+				A354C48CA22B7A616D75D47E /* App */,
+				121D58327506224E10A01AFD /* Packages */,
+				FE5E32E39BA6A84973B2F38D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A354C48CA22B7A616D75D47E /* App */ = {
+			isa = PBXGroup;
+			children = (
+				7B0CE65333F182F76C8A5A28 /* Assets.xcassets */,
+				601DC2BE3382AD6E0D681196 /* BopomofoKidsApp.swift */,
+				2E96B3724E0F9C477BF02EAA /* Info.plist */,
+				F3D2CF67BF1BB8E85AE66776 /* Audio */,
+				AC295A0C898F73D60FD0DD34 /* Services */,
+				02664F068C4AAE1EE731F7CD /* Views */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		AC295A0C898F73D60FD0DD34 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				72239193D00C306B7C6F0224 /* SpeechRecognitionService.swift */,
+				5EA9CFDD892D72A664D67A01 /* SpeechService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		F3D2CF67BF1BB8E85AE66776 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				A0E3B29424687BA50754C1A6 /* moe_01.wav */,
+				0156F8CE467FE56C76155C9B /* moe_02.wav */,
+				DA7E6417D3981832DBF95A7C /* moe_03.wav */,
+				5A847DCAB2E661196CD870E9 /* moe_04.wav */,
+				FD7F6C9392ABF98A7EFA0411 /* moe_05.wav */,
+				297996DAD877E09568620231 /* moe_06.wav */,
+				674341310D8EAE6BB5E0EE60 /* moe_07.wav */,
+				5A820C68667C8BFFDB8A5C62 /* moe_08.wav */,
+				748AED4E9A83853EAFBE0F30 /* moe_09.wav */,
+				AA150902B0F044DDD867F1B7 /* moe_10.wav */,
+				8E94ED3CAC4101C2910C1532 /* moe_11.wav */,
+				70A7FA978058F50B3E112CED /* moe_12.wav */,
+				BD3234490ADDCB9804D30831 /* moe_13.wav */,
+				0CF8125A65350460390987CD /* moe_14.wav */,
+				6F8099E8875722BF1387F2D1 /* moe_15.wav */,
+				38ECA2CC45058A7A5DE6261A /* moe_16.wav */,
+				1C82E7F0B19974461C573FD8 /* moe_17.wav */,
+				78F6F8B4D30AEC3D39B5DA16 /* moe_18.wav */,
+				D7D9474EB118F5E2ACF6F97C /* moe_19.wav */,
+				036DB4E595A7CC6154B28118 /* moe_20.wav */,
+				B3CCC42E92F04741169D5547 /* moe_21.wav */,
+				1E00D75434113DAA4959F51D /* moe_22.wav */,
+				DE345893953DF1EFA57F2F55 /* moe_23.wav */,
+				2DEA6CE2BA9F0283C6AE6373 /* moe_24.wav */,
+				088DC9E13D93335EEE5F42A3 /* moe_25.wav */,
+				B596C10D7BB911916ECDBF58 /* moe_26.wav */,
+				4F9C29B85EBC661579A93A3F /* moe_27.wav */,
+				BD40D596D5C00EB400AAEF73 /* moe_28.wav */,
+				4E151B851CBD1F538104DF92 /* moe_29.wav */,
+				8E6158B46806AAD366278770 /* moe_30.wav */,
+				F281DEC5A9B69C5518D72ACB /* moe_31.wav */,
+				B99FB11423E1A05E2ECD0CA9 /* moe_32.wav */,
+				07188164AD0136B95D90419B /* moe_33.wav */,
+				E99710F430EBFADBACD51371 /* moe_34.wav */,
+				31052DAA08CF5D3A8F235A50 /* moe_35.wav */,
+				075EE5DF0F81C5D13E7651A2 /* moe_36.wav */,
+				DEF34F6A3E36CA87C2829A6C /* moe_37.wav */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		FE5E32E39BA6A84973B2F38D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5808E11F1E51E96659532959 /* BopomofoKids.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D80FFE3F30E5A240D1EA568E /* BopomofoKids */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 680419F17AE6E7DDF6DFBFA0 /* Build configuration list for PBXNativeTarget "BopomofoKids" */;
+			buildPhases = (
+				E78218E673B2EF8C9ED73831 /* Sources */,
+				A51C5FCDCA8A63F48445F5D7 /* Resources */,
+				4DBF406C8910E536798DFF3E /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BopomofoKids;
+			packageProductDependencies = (
+				78BE1E52E89238E749BBB8C5 /* BopomofoCore */,
+			);
+			productName = BopomofoKids;
+			productReference = 5808E11F1E51E96659532959 /* BopomofoKids.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		80538AF0E685CE69F9B520FB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					D80FFE3F30E5A240D1EA568E = {
+						DevelopmentTeam = 645RT5V9F7;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = C610DDE08DCEBA0397CD4239 /* Build configuration list for PBXProject "BopomofoKids" */;
+			developmentRegion = "zh-Hant";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				"zh-Hant",
+			);
+			mainGroup = 4B628CC122FF21F550769F95;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				586BC7516B10505E6F5FC028 /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = FE5E32E39BA6A84973B2F38D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D80FFE3F30E5A240D1EA568E /* BopomofoKids */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A51C5FCDCA8A63F48445F5D7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				073D5185C3AEBBC2E8498734 /* Assets.xcassets in Resources */,
+				5F327798C431298CDD3CEF82 /* moe_01.wav in Resources */,
+				FFD97822B704388A711C53F1 /* moe_02.wav in Resources */,
+				844F6C397CA2C1E70BE063E4 /* moe_03.wav in Resources */,
+				02737B73B94EAA84E09426DF /* moe_04.wav in Resources */,
+				3DD8F43C24F4B41D5C61A095 /* moe_05.wav in Resources */,
+				A85AF23BB34CA6858FA5376A /* moe_06.wav in Resources */,
+				2CD0F26BE3757C431726C8D4 /* moe_07.wav in Resources */,
+				21D1DD9F3EBBDDCA091E615C /* moe_08.wav in Resources */,
+				328155764886882CC7449B51 /* moe_09.wav in Resources */,
+				D807F15190B5E2D60A38BDD4 /* moe_10.wav in Resources */,
+				398954B26B8DBE2CC57646BF /* moe_11.wav in Resources */,
+				3694F7460D20A28BBFA4C1E5 /* moe_12.wav in Resources */,
+				551409FFFF3D2981422DF1EB /* moe_13.wav in Resources */,
+				5BE0EE115FFE24C6E17AB641 /* moe_14.wav in Resources */,
+				F3D49043D2EBFF5F2BBFC470 /* moe_15.wav in Resources */,
+				5D4B4E0BE1343AE825573B2D /* moe_16.wav in Resources */,
+				2F41D16747376D7E095F8A87 /* moe_17.wav in Resources */,
+				D82A4398C841D78E11110BA9 /* moe_18.wav in Resources */,
+				3B229DC5066770A2C0F04A14 /* moe_19.wav in Resources */,
+				7105EA6B66C5C3363C4ACC29 /* moe_20.wav in Resources */,
+				6E695B6636B19CB5BAC9035C /* moe_21.wav in Resources */,
+				B86E13B95FC790E773E76762 /* moe_22.wav in Resources */,
+				910672337FF8BC39AD73E17D /* moe_23.wav in Resources */,
+				D063B47F02EFB80BB28BC539 /* moe_24.wav in Resources */,
+				B9CEE451A6457F2AAD7A8EA6 /* moe_25.wav in Resources */,
+				6F74E83C4E611205D8BF19C3 /* moe_26.wav in Resources */,
+				07DB2A39C4EE3484A771E2DF /* moe_27.wav in Resources */,
+				6C78700A35CF70DD0AE4962B /* moe_28.wav in Resources */,
+				36582950DF7A9C440A08008D /* moe_29.wav in Resources */,
+				E16B20B352A91608E47A235A /* moe_30.wav in Resources */,
+				C7662C856C3448CB41AA738A /* moe_31.wav in Resources */,
+				0B39382C55E35CE3A876E740 /* moe_32.wav in Resources */,
+				521D3D12F480A398A36CE29D /* moe_33.wav in Resources */,
+				E2D575DABEA0DC0E8F0A16D9 /* moe_34.wav in Resources */,
+				81DC8523E1B811D69064C95C /* moe_35.wav in Resources */,
+				B7DA669B5E2FDACA01BCA2F3 /* moe_36.wav in Resources */,
+				FF9CCD029FE9FFCF3728ECA7 /* moe_37.wav in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E78218E673B2EF8C9ED73831 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DB21652F88B8FDDD2B78E24F /* BopomofoKidsApp.swift in Sources */,
+				A512B13733BE011E5A1B4A3B /* HomeView.swift in Sources */,
+				B7D473904F3AC3D14B7FE617 /* PencilTouchCaptureView.swift in Sources */,
+				64EB62DAEDF55D690C1B8C17 /* PracticeView.swift in Sources */,
+				08BA44E1B1776E8F9541656B /* ProgressDashboardView.swift in Sources */,
+				563918C154AFF61A67FBE324 /* PronunciationGuideView.swift in Sources */,
+				A18A47648950C00969944D36 /* QuizView.swift in Sources */,
+				9E22D1157027CD25F317C4CB /* SpeechRecognitionService.swift in Sources */,
+				D4BA0D155AF62EC5419D24C2 /* SpeechService.swift in Sources */,
+				A1EC7A48781D0D814C6B1BC9 /* StrokeCanvasView.swift in Sources */,
+				7CDD49877FEB5C05DD551D44 /* Theme.swift in Sources */,
+				E889F4D201433A7D9ED2EE32 /* VoiceSettingsView.swift in Sources */,
+				A901D64D552690EFEC7894ED /* ZhuyinSyllableView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		6EB2E3EF765E6C42A0AFB24F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 645RT5V9F7;
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bopomofokids.hsucw.2026;
+				PRODUCT_NAME = BopomofoKids;
+				SDKROOT = iphoneos;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Debug;
+		};
+		6EDA64E2C350B11AC1F9AF73 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		7F3E5E3FFAA040B98F36BDF4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		874324C47083C09BF7B5D607 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 645RT5V9F7;
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bopomofokids.hsucw.2026;
+				PRODUCT_NAME = BopomofoKids;
+				SDKROOT = iphoneos;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		680419F17AE6E7DDF6DFBFA0 /* Build configuration list for PBXNativeTarget "BopomofoKids" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6EB2E3EF765E6C42A0AFB24F /* Debug */,
+				874324C47083C09BF7B5D607 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C610DDE08DCEBA0397CD4239 /* Build configuration list for PBXProject "BopomofoKids" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6EDA64E2C350B11AC1F9AF73 /* Debug */,
+				7F3E5E3FFAA040B98F36BDF4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		586BC7516B10505E6F5FC028 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		78BE1E52E89238E749BBB8C5 /* BopomofoCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BopomofoCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 80538AF0E685CE69F9B520FB /* Project object */;
+}

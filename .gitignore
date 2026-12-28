@@ -1,0 +1,21 @@
+# Xcode / Swift / Build artifacts
+.DerivedDataDevice/
+.DerivedDataSim/
+.build/
+.swiftpm/
+DerivedData/
+build/
+*.xcuserdata/
+xcuserdata/
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# macOS / Editor
+.DS_Store
+*.swp
+*.swo
+*~
