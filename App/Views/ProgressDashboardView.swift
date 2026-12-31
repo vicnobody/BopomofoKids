@@ -7,14 +7,14 @@ struct ProgressDashboardView: View {
     @EnvironmentObject private var appState: AppState
     @State private var showResetAlert = false
 
-    private let columns = [GridItem(.adaptive(minimum: 112), spacing: 14)]
+    private let columns = [GridItem(.adaptive(minimum: 96), spacing: 10)]
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     // Summary banner
-                    HStack(spacing: 20) {
+                    HStack(spacing: 12) {
                         statCard(title: "已熟練", value: "\(appState.masteryStore.masteredCount)", color: AppTheme.successGreen, bg: AppTheme.successGreenLight)
                         statCard(title: "待加強", value: "\(appState.masteryStore.remainingCount)", color: AppTheme.navy, bg: AppTheme.navyLight)
                         statCard(title: "總計", value: "37", color: AppTheme.ink, bg: Color.white)
@@ -35,7 +35,7 @@ struct ProgressDashboardView: View {
                         }
                     }
                 }
-                .padding(24)
+                .padding(16)
             }
             .background(AppTheme.paperBackground)
             .navigationTitle("學習進度")

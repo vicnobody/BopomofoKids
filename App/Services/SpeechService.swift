@@ -1,11 +1,12 @@
 import Foundation
 import AVFoundation
 
-/// Plays official Taiwan Ministry of Education studio recordings (CC BY 4.0) for all 37
-/// isolated Bopomofo symbols, and uses a user-selectable `zh-TW` TTS voice (defaulting to
-/// Meijia) for words and spoken prompts.
+/// Plays official Taiwan Ministry of Education studio recordings (CC BY 4.0) for ALL 37
+/// Bopomofo symbols — Apple TTS is NEVER used to pronounce any Bopomofo symbol anywhere in the app.
+/// User-selectable `zh-TW` TTS (defaulting to Meijia) is used only for whole Chinese words,
+/// prompt framing, scores, and mouth-shape coaching tips.
 @MainActor
-final class SpeechService: ObservableObject {
+final class SpeechService: NSObject, ObservableObject {
     private static let voiceIdKey = "com.bopomofokids.voiceId"
     private static let rateKey = "com.bopomofokids.speechRate"
 
@@ -24,9 +25,17 @@ final class SpeechService: ObservableObject {
         "ㄧ": "moe_35", "ㄨ": "moe_36", "ㄩ": "moe_37"
     ]
 
+    private enum PlaybackStep {
+        case moeSymbol(String)
+        case tts(String, rate: Float, pitch: Float)
+        case pause(TimeInterval)
+    }
+
     private let synthesizer = AVSpeechSynthesizer()
     private var moePlayer: AVAudioPlayer?
-    private var pendingTipWorkItem: DispatchWorkItem?
+    private var queue: [PlaybackStep] = []
+    private var queueGeneration: Int = 0
+    private var pendingPauseWorkItem: DispatchWorkItem?
 
     @Published var selectedVoiceId: String {
         didSet {
@@ -55,7 +64,7 @@ final class SpeechService: ObservableObject {
             }
     }
 
-    init() {
+    override init() {
         let savedVoice = UserDefaults.standard.string(forKey: Self.voiceIdKey) ?? ""
         let savedRate = UserDefaults.standard.float(forKey: Self.rateKey)
         self.speechRate = savedRate > 0 ? savedRate : 0.42
@@ -64,6 +73,8 @@ final class SpeechService: ObservableObject {
         } else {
             self.selectedVoiceId = Self.defaultTaiwanVoice()?.identifier ?? ""
         }
+        super.init()
+        synthesizer.delegate = self
     }
 
     private var activeVoice: AVSpeechSynthesisVoice? {
@@ -87,96 +98,167 @@ final class SpeechService: ObservableObject {
         return preferredPool.first ?? AVSpeechSynthesisVoice(language: "zh-TW")
     }
 
+    // MARK: - Public Playback API
+
     func speak(_ text: String, rate: Float? = nil, pitch: Float = 1.02) {
-        stop()
-        let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = activeVoice
-        utterance.rate = rate ?? speechRate
-        utterance.pitchMultiplier = pitch
-        synthesizer.speak(utterance)
+        enqueueAndPlay([.tts(text, rate: rate ?? speechRate, pitch: pitch)])
     }
 
+    /// Always plays the official Taiwan MOE studio recording for the isolated symbol.
     func speakSymbol(_ symbol: String) {
-        if playMOESymbol(symbol) {
-            return
-        }
-        speak(symbol, rate: max(0.32, speechRate - 0.03), pitch: 1.02)
+        enqueueAndPlay([.moeSymbol(symbol)])
     }
 
-    /// Plays the official MOE studio recording first, then speaks the mouth/tongue coaching tip
-    /// via Meijia TTS once the recording ends (cancelled automatically if `stop()` is called).
+    /// Plays the official MOE studio recording first, then speaks the mouth/tongue coaching tip.
     func speakSymbolWithTip(_ symbol: String, tip: String) {
-        stop()
         let cleanedTip = tip.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !cleanedTip.isEmpty else {
             speakSymbol(symbol)
             return
         }
-
-        if let duration = playMOESymbolReturningDuration(symbol) {
-            let work = DispatchWorkItem { [weak self] in
-                Task { @MainActor [weak self] in
-                    guard let self else { return }
-                    self.pendingTipWorkItem = nil
-                    self.speak(cleanedTip, rate: max(0.38, self.speechRate), pitch: 1.03)
-                }
-            }
-            pendingTipWorkItem = work
-            DispatchQueue.main.asyncAfter(deadline: .now() + duration + 0.2, execute: work)
-        } else {
-            speak(cleanedTip, rate: max(0.38, speechRate), pitch: 1.03)
-        }
+        enqueueAndPlay([
+            .moeSymbol(symbol),
+            .pause(0.18),
+            .tts(cleanedTip, rate: max(0.38, speechRate), pitch: 1.03)
+        ])
     }
 
     @discardableResult
     func playMOESymbol(_ symbol: String) -> Bool {
-        playMOESymbolReturningDuration(symbol) != nil
-    }
-
-    private func playMOESymbolReturningDuration(_ symbol: String) -> TimeInterval? {
-        guard let name = Self.moeAudioFileBySymbol[symbol],
-              let url = Bundle.main.url(forResource: name, withExtension: "wav") else {
-            return nil
-        }
-        stop()
-        do {
-            let session = AVAudioSession.sharedInstance()
-            try session.setCategory(.playback, mode: .spokenAudio, options: [])
-            try session.setActive(true)
-            let player = try AVAudioPlayer(contentsOf: url)
-            player.volume = 1.0
-            player.prepareToPlay()
-            player.play()
-            moePlayer = player
-            return max(0.25, player.duration)
-        } catch {
-            return nil
-        }
+        guard Self.moeAudioFileBySymbol[symbol] != nil else { return false }
+        enqueueAndPlay([.moeSymbol(symbol)])
+        return true
     }
 
     func speakWord(_ word: String) {
-        speak(word, rate: speechRate, pitch: 1.02)
+        enqueueAndPlay([.tts(word, rate: speechRate, pitch: 1.02)])
     }
 
+    /// Speaks the example word via TTS, then plays the official MOE recording for the symbol.
     func speakPracticeIntro(word: String, symbol: String) {
-        speak("\(word)，\(symbol)", rate: speechRate, pitch: 1.02)
+        enqueueAndPlay([
+            .tts(word, rate: speechRate, pitch: 1.02),
+            .pause(0.15),
+            .moeSymbol(symbol)
+        ])
     }
 
+    /// Quiz prompt with the official MOE recording spliced in for the target symbol.
     func speakQuizPrompt(word: String, symbol: String, isHandwriting: Bool) {
         if isHandwriting {
-            speak("請寫寫看，\(word)，\(symbol)", rate: speechRate, pitch: 1.02)
+            enqueueAndPlay([
+                .tts("請寫寫看，\(word)", rate: speechRate, pitch: 1.02),
+                .pause(0.15),
+                .moeSymbol(symbol)
+            ])
         } else {
-            speak("聽聽看，\(word)，\(symbol)，是哪一個呢？", rate: speechRate, pitch: 1.02)
+            enqueueAndPlay([
+                .tts("聽聽看，\(word)", rate: speechRate, pitch: 1.02),
+                .pause(0.15),
+                .moeSymbol(symbol),
+                .pause(0.12),
+                .tts("是哪一個呢？", rate: speechRate, pitch: 1.02)
+            ])
         }
     }
 
+    /// Speaks wrong-answer score feedback followed by the official MOE recording for the symbol.
+    func speakScoreWithSymbol(score: Int, symbol: String) {
+        enqueueAndPlay([
+            .tts("得分 \(score) 分，這是", rate: 0.42, pitch: 1.02),
+            .pause(0.10),
+            .moeSymbol(symbol)
+        ])
+    }
+
     func stop() {
-        pendingTipWorkItem?.cancel()
-        pendingTipWorkItem = nil
+        queueGeneration &+= 1
+        queue.removeAll()
+        pendingPauseWorkItem?.cancel()
+        pendingPauseWorkItem = nil
+        moePlayer?.delegate = nil
         moePlayer?.stop()
         moePlayer = nil
         if synthesizer.isSpeaking {
             synthesizer.stopSpeaking(at: .immediate)
+        }
+    }
+
+    // MARK: - Sequential Queue Engine
+
+    private func enqueueAndPlay(_ steps: [PlaybackStep]) {
+        stop()
+        queue = steps
+        advanceQueue(generation: queueGeneration)
+    }
+
+    private func advanceQueue(generation: Int) {
+        guard generation == queueGeneration, !queue.isEmpty else { return }
+        let step = queue.removeFirst()
+
+        switch step {
+        case .moeSymbol(let symbol):
+            guard let name = Self.moeAudioFileBySymbol[symbol],
+                  let url = Bundle.main.url(forResource: name, withExtension: "wav") else {
+                advanceQueue(generation: generation)
+                return
+            }
+            do {
+                let session = AVAudioSession.sharedInstance()
+                try session.setCategory(.playback, mode: .spokenAudio, options: [])
+                try session.setActive(true)
+                let player = try AVAudioPlayer(contentsOf: url)
+                player.delegate = self
+                player.volume = 1.0
+                player.prepareToPlay()
+                player.play()
+                moePlayer = player
+            } catch {
+                advanceQueue(generation: generation)
+            }
+
+        case .tts(let text, let rate, let pitch):
+            let utterance = AVSpeechUtterance(string: text)
+            utterance.voice = activeVoice
+            utterance.rate = rate
+            utterance.pitchMultiplier = pitch
+            synthesizer.speak(utterance)
+
+        case .pause(let seconds):
+            let work = DispatchWorkItem { [weak self] in
+                Task { @MainActor [weak self] in
+                    guard let self else { return }
+                    self.pendingPauseWorkItem = nil
+                    self.advanceQueue(generation: generation)
+                }
+            }
+            pendingPauseWorkItem = work
+            DispatchQueue.main.asyncAfter(deadline: .now() + seconds, execute: work)
+        }
+    }
+}
+
+// MARK: - Nonisolated Delegate Callbacks (Swift 6 safe)
+
+extension SpeechService: AVSpeechSynthesizerDelegate {
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            self.advanceQueue(generation: self.queueGeneration)
+        }
+    }
+
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+        // Handled explicitly via queueGeneration bump in stop().
+    }
+}
+
+extension SpeechService: AVAudioPlayerDelegate {
+    nonisolated func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        Task { @MainActor [weak self] in
+            guard let self, self.moePlayer === player else { return }
+            self.moePlayer = nil
+            self.advanceQueue(generation: self.queueGeneration)
         }
     }
 }

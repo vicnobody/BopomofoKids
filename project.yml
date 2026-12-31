@@ -22,7 +22,7 @@ targets:
         DEVELOPMENT_TEAM: 645RT5V9F7
         CODE_SIGN_STYLE: Automatic
         PRODUCT_NAME: BopomofoKids
-        TARGETED_DEVICE_FAMILY: "2" # iPad only (iPad Pro optimized)
+        TARGETED_DEVICE_FAMILY: "1,2" # Universal: iPhone + iPad
         SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
         SWIFT_VERSION: "6.0"
         MARKETING_VERSION: "1.0.0"
@@ -42,6 +42,10 @@ targets:
         UILaunchScreen: {}
         NSMicrophoneUsageDescription: "用於錄音並比對小朋友唸出的注音發音。"
         NSSpeechRecognitionUsageDescription: "用於辨識小朋友唸出的台灣國語發音是否正確。"
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         UISupportedInterfaceOrientations~ipad:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight

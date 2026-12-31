@@ -8,7 +8,10 @@ import BopomofoCore
 struct QuizView: View {
     @EnvironmentObject private var speech: SpeechService
     @EnvironmentObject private var appState: AppState
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @StateObject private var recognizer = SpeechRecognitionService()
+
+    private var isCompact: Bool { horizontalSizeClass == .compact }
 
     var onClose: () -> Void
     var onPracticeMissed: ([BopomofoEntry]) -> Void
@@ -83,24 +86,26 @@ struct QuizView: View {
     }
 
     var body: some View {
-        ZStack {
-            AppTheme.paperBackground.ignoresSafeArea()
+        VStack(spacing: isCompact ? 10 : 16) {
+            headerBar
 
-            VStack(spacing: 16) {
-                headerBar
-
-                switch phase {
-                case .setup:
-                    setupView
-                case .active:
-                    if let q = currentQuestion {
-                        activeQuestionView(q)
-                    }
-                case .summary:
-                    summaryView
+            switch phase {
+            case .setup:
+                setupView
+            case .active:
+                if let q = currentQuestion {
+                    activeQuestionView(q)
                 }
+            case .summary:
+                summaryView
             }
-            .padding(24)
+        }
+        .padding(.horizontal, isCompact ? 12 : 24)
+        .padding(.top, isCompact ? 10 : 20)
+        .padding(.bottom, isCompact ? 12 : 20)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background {
+            AppTheme.paperBackground.ignoresSafeArea()
         }
         .onDisappear {
             recognizer.stopListening(triggerCallback: false)
@@ -113,166 +118,185 @@ struct QuizView: View {
                 recognizer.stopListening(triggerCallback: false)
                 onClose()
             } label: {
-                Label("回首頁", systemImage: "chevron.left")
-                    .font(.system(size: 18, weight: .semibold, design: .rounded))
+                Label(isCompact ? "返回" : "回首頁", systemImage: "chevron.left")
+                    .font(.system(size: isCompact ? 14 : 18, weight: .semibold, design: .rounded))
                     .foregroundStyle(AppTheme.navy)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 8)
+                    .padding(.horizontal, isCompact ? 10 : 14)
+                    .padding(.vertical, isCompact ? 6 : 8)
                     .background(Capsule().fill(AppTheme.navyLight))
             }
+            .fixedSize()
 
             Spacer()
 
             if phase == .active {
                 Text("第 \(currentIndex + 1) / \(questions.count) 題")
-                    .font(.system(size: 18, weight: .bold, design: .rounded))
+                    .font(.system(size: isCompact ? 15 : 18, weight: .bold, design: .rounded))
                     .foregroundStyle(AppTheme.navy)
                     .monospacedDigit()
             } else {
                 Text("考試模式")
-                    .font(.system(size: 20, weight: .bold, design: .rounded))
+                    .font(.system(size: isCompact ? 17 : 20, weight: .bold, design: .rounded))
                     .foregroundStyle(AppTheme.navy)
             }
 
             Spacer()
 
-            Label("已熟練 \(appState.masteryStore.masteredCount)/37", systemImage: "star.fill")
-                .font(.system(size: 15, weight: .bold, design: .rounded))
+            Label(isCompact ? "\(appState.masteryStore.masteredCount)/37" : "已熟練 \(appState.masteryStore.masteredCount)/37", systemImage: "star.fill")
+                .font(.system(size: isCompact ? 13 : 15, weight: .bold, design: .rounded))
                 .foregroundStyle(AppTheme.successGreen)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 7)
+                .padding(.horizontal, isCompact ? 10 : 12)
+                .padding(.vertical, isCompact ? 6 : 7)
                 .background(Capsule().fill(AppTheme.successGreenLight))
+                .fixedSize()
         }
     }
 
     // MARK: - Setup
 
     private var setupView: some View {
-        VStack(spacing: 24) {
-            Spacer(minLength: 0)
+        ScrollView(showsIndicators: false) {
+            VStack(spacing: isCompact ? 14 : 24) {
+                if !isCompact { Spacer(minLength: 0) }
 
-            VStack(spacing: 22) {
-                Text("準備好了嗎？開始小測驗！")
-                    .font(.system(size: 30, weight: .bold, design: .rounded))
-                    .foregroundStyle(AppTheme.navy)
+                VStack(spacing: isCompact ? 16 : 22) {
+                    Text("準備好了嗎？開始小測驗！")
+                        .font(.system(size: isCompact ? 22 : 30, weight: .bold, design: .rounded))
+                        .foregroundStyle(AppTheme.navy)
 
-                Text("手寫考試不給提示，寫完直接評分；唸音題請大聲唸出畫面上的注音。已經會的注音仍會低機率複習喔！")
-                    .font(.system(size: 17, design: .rounded))
-                    .foregroundStyle(AppTheme.mutedText)
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: 660)
+                    Text("手寫考試不給提示，寫完直接評分；唸音題請大聲唸出畫面上的注音。已經會的注音仍會低機率複習喔！")
+                        .font(.system(size: isCompact ? 14 : 17, design: .rounded))
+                        .foregroundStyle(AppTheme.mutedText)
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: 660)
 
-                // Question count
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("題目數量")
-                        .font(.system(size: 17, weight: .bold, design: .rounded))
-                        .foregroundStyle(AppTheme.ink)
-                    HStack(spacing: 12) {
-                        ForEach([5, 10, 15], id: \.self) { count in
-                            selectableChip(title: "\(count) 題", selected: questionCount == count) {
-                                questionCount = count
-                            }
-                        }
-                    }
-                }
-
-                // Format
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("題型")
-                        .font(.system(size: 17, weight: .bold, design: .rounded))
-                        .foregroundStyle(AppTheme.ink)
-                    HStack(spacing: 10) {
-                        ForEach(QuizFormat.allCases) { format in
-                            selectableChip(title: format.rawValue, selected: selectedFormat == format) {
-                                selectedFormat = format
-                            }
-                        }
-                    }
-                }
-
-                // Category
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("範圍")
-                        .font(.system(size: 17, weight: .bold, design: .rounded))
-                        .foregroundStyle(AppTheme.ink)
-                    HStack(spacing: 12) {
-                        selectableChip(title: "全部", selected: selectedCategory == nil) {
-                            selectedCategory = nil
-                        }
-                        ForEach(BopomofoCategory.allCases) { cat in
-                            selectableChip(title: cat.title, selected: selectedCategory == cat) {
-                                selectedCategory = cat
-                            }
-                        }
-                    }
-                }
-
-                // Include mastered toggle (low probability by default)
-                Toggle(isOn: $includeMastered) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("已熟練的注音也偶爾複習（低機率）")
-                            .font(.system(size: 17, weight: .bold, design: .rounded))
+                    // Question count
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("題目數量")
+                            .font(.system(size: isCompact ? 15 : 17, weight: .bold, design: .rounded))
                             .foregroundStyle(AppTheme.ink)
-                        Text(includeMastered
-                             ? "會的詞語也會出現，但機率比不熟的低很多"
-                             : "目前還有 \(availableUnmasteredCount) 個尚未熟練的注音可出題")
-                            .font(.system(size: 14, design: .rounded))
-                            .foregroundStyle(AppTheme.mutedText)
+                        HStack(spacing: isCompact ? 8 : 12) {
+                            ForEach([5, 10, 15], id: \.self) { count in
+                                selectableChip(title: "\(count) 題", selected: questionCount == count) {
+                                    questionCount = count
+                                }
+                            }
+                        }
                     }
-                }
-                .tint(AppTheme.navy)
-                .padding(.horizontal, 4)
+                    .frame(maxWidth: .infinity, alignment: isCompact ? .leading : .center)
 
-                HStack(spacing: 16) {
-                    Button {
-                        showResetAlert = true
-                    } label: {
-                        Label("重置學習經驗", systemImage: "arrow.counterclockwise")
-                            .font(.system(size: 17, weight: .bold, design: .rounded))
-                            .foregroundStyle(AppTheme.hintOrange)
-                            .padding(.horizontal, 20)
-                            .padding(.vertical, 16)
-                            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(AppTheme.hintOrangeLight))
+                    // Format
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("題型")
+                            .font(.system(size: isCompact ? 15 : 17, weight: .bold, design: .rounded))
+                            .foregroundStyle(AppTheme.ink)
+                        if isCompact {
+                            LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
+                                ForEach(QuizFormat.allCases) { format in
+                                    selectableChip(title: format.rawValue, selected: selectedFormat == format, fullWidth: true) {
+                                        selectedFormat = format
+                                    }
+                                }
+                            }
+                        } else {
+                            HStack(spacing: 10) {
+                                ForEach(QuizFormat.allCases) { format in
+                                    selectableChip(title: format.rawValue, selected: selectedFormat == format) {
+                                        selectedFormat = format
+                                    }
+                                }
+                            }
+                        }
                     }
+                    .frame(maxWidth: .infinity, alignment: isCompact ? .leading : .center)
 
-                    Button {
-                        startQuiz()
-                    } label: {
-                        Label("開始考試", systemImage: "play.fill")
-                            .font(.system(size: 22, weight: .bold, design: .rounded))
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: 280)
-                            .padding(.vertical, 16)
-                            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(AppTheme.navy))
+                    // Category
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("範圍")
+                            .font(.system(size: isCompact ? 15 : 17, weight: .bold, design: .rounded))
+                            .foregroundStyle(AppTheme.ink)
+                        HStack(spacing: isCompact ? 6 : 12) {
+                            selectableChip(title: "全部", selected: selectedCategory == nil) {
+                                selectedCategory = nil
+                            }
+                            ForEach(BopomofoCategory.allCases) { cat in
+                                selectableChip(title: cat.title, selected: selectedCategory == cat) {
+                                    selectedCategory = cat
+                                }
+                            }
+                        }
                     }
-                    .disabled(!includeMastered && availableUnmasteredCount == 0)
+                    .frame(maxWidth: .infinity, alignment: isCompact ? .leading : .center)
+
+                    // Include mastered toggle (low probability by default)
+                    Toggle(isOn: $includeMastered) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("已熟練的注音也偶爾複習（低機率）")
+                                .font(.system(size: isCompact ? 14 : 17, weight: .bold, design: .rounded))
+                                .foregroundStyle(AppTheme.ink)
+                            Text(includeMastered
+                                 ? "會的詞語也會出現，但機率比不熟的低很多"
+                                 : "目前還有 \(availableUnmasteredCount) 個尚未熟練的注音可出題")
+                                .font(.system(size: isCompact ? 12 : 14, design: .rounded))
+                                .foregroundStyle(AppTheme.mutedText)
+                        }
+                    }
+                    .tint(AppTheme.navy)
+                    .padding(.horizontal, 4)
+
+                    HStack(spacing: isCompact ? 10 : 16) {
+                        Button {
+                            showResetAlert = true
+                        } label: {
+                            Label(isCompact ? "重置經驗" : "重置學習經驗", systemImage: "arrow.counterclockwise")
+                                .font(.system(size: isCompact ? 15 : 17, weight: .bold, design: .rounded))
+                                .foregroundStyle(AppTheme.hintOrange)
+                                .padding(.horizontal, isCompact ? 14 : 20)
+                                .padding(.vertical, isCompact ? 13 : 16)
+                                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(AppTheme.hintOrangeLight))
+                        }
+
+                        Button {
+                            startQuiz()
+                        } label: {
+                            Label("開始考試", systemImage: "play.fill")
+                                .font(.system(size: isCompact ? 18 : 22, weight: .bold, design: .rounded))
+                                .foregroundStyle(.white)
+                                .frame(maxWidth: isCompact ? .infinity : 280)
+                                .padding(.vertical, isCompact ? 13 : 16)
+                                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(AppTheme.navy))
+                        }
+                        .disabled(!includeMastered && availableUnmasteredCount == 0)
+                    }
+                    .padding(.top, 4)
                 }
-                .padding(.top, 8)
+                .padding(isCompact ? 18 : 32)
+                .frame(maxWidth: 760)
+                .handbookCard()
+                .alert("確定要重置所有學習經驗嗎？", isPresented: $showResetAlert) {
+                    Button("取消", role: .cancel) {}
+                    Button("重置", role: .destructive) {
+                        appState.masteryStore.resetAll()
+                        appState.refresh()
+                    }
+                } message: {
+                    Text("所有注音的答對次數與熟練度都會歸零，重新開始計算。")
+                }
+
+                if !isCompact { Spacer(minLength: 0) }
             }
-            .padding(32)
-            .frame(maxWidth: 760)
-            .handbookCard()
-            .alert("確定要重置所有學習經驗嗎？", isPresented: $showResetAlert) {
-                Button("取消", role: .cancel) {}
-                Button("重置", role: .destructive) {
-                    appState.masteryStore.resetAll()
-                    appState.refresh()
-                }
-            } message: {
-                Text("所有注音的答對次數與熟練度都會歸零，重新開始計算。")
-            }
-
-            Spacer(minLength: 0)
+            .frame(maxWidth: .infinity)
         }
     }
 
-    private func selectableChip(title: String, selected: Bool, action: @escaping () -> Void) -> some View {
+    private func selectableChip(title: String, selected: Bool, fullWidth: Bool = false, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 16, weight: .bold, design: .rounded))
+                .font(.system(size: isCompact ? 14 : 16, weight: .bold, design: .rounded))
                 .foregroundStyle(selected ? .white : AppTheme.navy)
-                .padding(.horizontal, 18)
-                .padding(.vertical, 11)
+                .padding(.horizontal, isCompact ? 12 : 18)
+                .padding(.vertical, isCompact ? 9 : 11)
+                .frame(maxWidth: fullWidth ? .infinity : nil)
                 .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(selected ? AppTheme.navy : AppTheme.navyLight))
         }
     }
@@ -318,36 +342,36 @@ struct QuizView: View {
     // MARK: - 1. 聽音選字
 
     private func multipleChoiceQuestionView(_ q: QuizQuestion) -> some View {
-        VStack(spacing: 24) {
-            VStack(spacing: 12) {
+        VStack(spacing: isCompact ? 14 : 24) {
+            VStack(spacing: isCompact ? 10 : 12) {
                 Text("聽聲音，選出正確的注音符號")
-                    .font(.system(size: 24, weight: .bold, design: .rounded))
+                    .font(.system(size: isCompact ? 18 : 24, weight: .bold, design: .rounded))
                     .foregroundStyle(AppTheme.ink)
 
-                HStack(spacing: 14) {
+                HStack(spacing: isCompact ? 10 : 14) {
                     Button {
                         speech.speakQuizPrompt(word: q.entry.word, symbol: q.entry.symbol, isHandwriting: false)
                     } label: {
-                        Label("再聽一次題目", systemImage: "speaker.wave.3.fill")
-                            .font(.system(size: 19, weight: .bold, design: .rounded))
+                        Label(isCompact ? "再聽一次" : "再聽一次題目", systemImage: "speaker.wave.3.fill")
+                            .font(.system(size: isCompact ? 15 : 19, weight: .bold, design: .rounded))
                             .foregroundStyle(.white)
-                            .padding(.horizontal, 22)
-                            .padding(.vertical, 14)
+                            .padding(.horizontal, isCompact ? 14 : 22)
+                            .padding(.vertical, isCompact ? 10 : 14)
                             .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(AppTheme.navy))
                     }
 
                     Text("\(q.entry.emoji) \(q.entry.word)")
-                        .font(.system(size: 24, weight: .bold, design: .rounded))
+                        .font(.system(size: isCompact ? 19 : 24, weight: .bold, design: .rounded))
                         .foregroundStyle(AppTheme.navy)
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 12)
+                        .padding(.horizontal, isCompact ? 14 : 20)
+                        .padding(.vertical, isCompact ? 9 : 12)
                         .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(AppTheme.navyLight))
                 }
             }
-            .padding(24)
+            .padding(isCompact ? 16 : 24)
             .handbookCard()
 
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 20), GridItem(.flexible(), spacing: 20)], spacing: 20) {
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: isCompact ? 12 : 20), GridItem(.flexible(), spacing: isCompact ? 12 : 20)], spacing: isCompact ? 12 : 20) {
                 ForEach(q.choices) { choice in
                     choiceButton(for: choice, target: q.entry)
                 }
@@ -379,15 +403,15 @@ struct QuizView: View {
             selectedChoiceSymbol = choice.symbol
             recordOutcome(entry: target, isCorrect: isCorrect, score: isCorrect ? 100 : 0)
         } label: {
-            VStack(spacing: 8) {
+            VStack(spacing: isCompact ? 6 : 8) {
                 Text(choice.symbol)
-                    .font(.system(size: 76, weight: .bold))
+                    .font(.system(size: isCompact ? 56 : 76, weight: .bold))
                     .foregroundStyle(questionAnswered && isCorrect ? AppTheme.successGreen : AppTheme.navy)
                 Text(questionAnswered && isCorrect ? "\(choice.emoji) \(choice.word)" : " ")
-                    .font(.system(size: 18, weight: .bold, design: .rounded))
+                    .font(.system(size: isCompact ? 15 : 18, weight: .bold, design: .rounded))
                     .foregroundStyle(AppTheme.successGreen)
             }
-            .frame(maxWidth: .infinity, minHeight: 165)
+            .frame(maxWidth: .infinity, minHeight: isCompact ? 124 : 165)
             .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(bg))
             .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(border, lineWidth: questionAnswered && (isCorrect || isSelected) ? 3.5 : 1.5))
             .shadow(color: Color.black.opacity(0.04), radius: 8, x: 0, y: 3)
@@ -401,9 +425,9 @@ struct QuizView: View {
         GeometryReader { proxy in
             let isLandscape = proxy.size.width > proxy.size.height
             let infoCard = handwritingInfoCard(q)
-            let canvasSide: CGFloat = isLandscape
+            let canvasSide: CGFloat = (isLandscape && !isCompact)
                 ? min(440, proxy.size.height - 68)
-                : min(440, proxy.size.width - 40, max(240, proxy.size.height - 300))
+                : min(440, proxy.size.width - (isCompact ? 16 : 40), max(210, proxy.size.height - (isCompact ? 245 : 300)))
 
             let canvasSection = VStack(spacing: 12) {
                 StrokeCanvasView(
@@ -466,14 +490,14 @@ struct QuizView: View {
                 .frame(height: 44)
             }
 
-            if isLandscape {
+            if isLandscape && !isCompact {
                 HStack(spacing: 24) {
                     infoCard.frame(width: 340)
                     canvasSection
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                VStack(spacing: 16) {
+                VStack(spacing: isCompact ? 10 : 16) {
                     infoCard.frame(maxWidth: 520)
                     canvasSection
                 }
@@ -483,58 +507,72 @@ struct QuizView: View {
     }
 
     private func handwritingInfoCard(_ q: QuizQuestion) -> some View {
-        VStack(spacing: 14) {
+        VStack(spacing: isCompact ? 8 : 14) {
             Text("請直接手寫出注音（考試不提示）")
-                .font(.system(size: 18, weight: .bold, design: .rounded))
+                .font(.system(size: isCompact ? 14 : 18, weight: .bold, design: .rounded))
                 .foregroundStyle(AppTheme.mutedText)
 
-            HStack(spacing: 14) {
+            HStack(spacing: isCompact ? 10 : 14) {
                 Text(q.entry.emoji)
-                    .font(.system(size: 60))
-                VStack(alignment: .leading, spacing: 4) {
+                    .font(.system(size: isCompact ? 42 : 60))
+                VStack(alignment: .leading, spacing: 2) {
                     Text(q.entry.word)
-                        .font(.system(size: 36, weight: .bold, design: .rounded))
+                        .font(.system(size: isCompact ? 26 : 36, weight: .bold, design: .rounded))
                         .foregroundStyle(AppTheme.ink)
                     Text("共 \(q.entry.strokeCount) 筆 · 已畫 \(completedStrokes.count) 筆")
-                        .font(.system(size: 15, weight: .semibold, design: .rounded))
+                        .font(.system(size: isCompact ? 13 : 15, weight: .semibold, design: .rounded))
                         .foregroundStyle(AppTheme.mutedText)
+                }
+                if isCompact {
+                    Spacer()
+                    Button {
+                        speech.speakQuizPrompt(word: q.entry.word, symbol: q.entry.symbol, isHandwriting: true)
+                    } label: {
+                        Image(systemName: "speaker.wave.2.fill")
+                            .font(.system(size: 18, weight: .bold))
+                            .foregroundStyle(.white)
+                            .frame(width: 44, height: 44)
+                            .background(Circle().fill(AppTheme.navy))
+                    }
                 }
             }
 
-            Button {
-                speech.speakQuizPrompt(word: q.entry.word, symbol: q.entry.symbol, isHandwriting: true)
-            } label: {
-                Label("再聽一次讀音", systemImage: "speaker.wave.2.fill")
-                    .font(.system(size: 17, weight: .bold, design: .rounded))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 11)
-                    .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(AppTheme.navy))
+            if !isCompact {
+                Button {
+                    speech.speakQuizPrompt(word: q.entry.word, symbol: q.entry.symbol, isHandwriting: true)
+                } label: {
+                    Label("再聽一次讀音", systemImage: "speaker.wave.2.fill")
+                        .font(.system(size: 17, weight: .bold, design: .rounded))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 11)
+                        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(AppTheme.navy))
+                }
             }
 
             // Fixed-height score reveal slot (no layout shift!)
-            VStack(spacing: 4) {
+            VStack(spacing: 2) {
                 if questionAnswered, let score = currentQuestionScore {
                     Text("得分：\(score) 分（標準注音：\(q.entry.symbol)）")
-                        .font(.system(size: 19, weight: .black, design: .rounded))
+                        .font(.system(size: isCompact ? 16 : 19, weight: .black, design: .rounded))
                         .foregroundStyle(lastWasCorrect ? AppTheme.successGreen : AppTheme.hintOrange)
                     Text(lastWasCorrect ? "寫得不錯，這題過關！" : "再多練習筆順會更漂亮喔！")
-                        .font(.system(size: 14, weight: .semibold, design: .rounded))
+                        .font(.system(size: isCompact ? 12 : 14, weight: .semibold, design: .rounded))
                         .foregroundStyle(AppTheme.mutedText)
                 } else {
                     Text("寫完會自動直接給分數")
-                        .font(.system(size: 15, weight: .medium, design: .rounded))
+                        .font(.system(size: isCompact ? 13 : 15, weight: .medium, design: .rounded))
                         .foregroundStyle(AppTheme.mutedText)
                 }
             }
             .frame(maxWidth: .infinity)
-            .frame(height: 62)
+            .frame(height: isCompact ? 48 : 62)
             .background(
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
                     .fill(questionAnswered ? (lastWasCorrect ? AppTheme.successGreenLight : AppTheme.hintOrangeLight) : AppTheme.paperBackground)
             )
         }
-        .padding(22)
+        .padding(isCompact ? 14 : 22)
         .handbookCard()
     }
 
@@ -550,9 +588,9 @@ struct QuizView: View {
                     .foregroundStyle(AppTheme.ink)
 
                 Text(q.entry.symbol)
-                    .font(.system(size: isLandscape ? 140 : 112, weight: .bold))
+                    .font(.system(size: isLandscape ? 140 : (isCompact ? 96 : 112), weight: .bold))
                     .foregroundStyle(questionAnswered ? (lastWasCorrect ? AppTheme.successGreen : AppTheme.hintOrange) : AppTheme.navy)
-                    .frame(width: isLandscape ? 210 : 180, height: isLandscape ? 196 : 164)
+                    .frame(width: isLandscape ? 210 : (isCompact ? 156 : 180), height: isLandscape ? 196 : (isCompact ? 140 : 164))
                     .background(RoundedRectangle(cornerRadius: 30, style: .continuous).fill(Color.white))
                     .overlay(
                         RoundedRectangle(cornerRadius: 30, style: .continuous)
@@ -631,11 +669,11 @@ struct QuizView: View {
                             speech.stop()
                             recognizer.playLastRecording()
                         } label: {
-                            Label("聽剛剛唸的", systemImage: "waveform.circle.fill")
-                                .font(.system(size: 16, weight: .bold, design: .rounded))
+                            Label(isCompact ? "剛剛唸的" : "聽剛剛唸的", systemImage: "waveform.circle.fill")
+                                .font(.system(size: isCompact ? 13 : 16, weight: .bold, design: .rounded))
                                 .foregroundStyle(AppTheme.navy)
-                                .padding(.horizontal, 14)
-                                .padding(.vertical, 12)
+                                .padding(.horizontal, isCompact ? 10 : 14)
+                                .padding(.vertical, isCompact ? 10 : 12)
                                 .background(Capsule().fill(AppTheme.navyLight))
                         }
                         .disabled(!recognizer.hasRecording)
@@ -646,28 +684,28 @@ struct QuizView: View {
                             let tip = ArticulationSpec.spec(for: q.entry.symbol).spokenTip
                             speech.speakSymbolWithTip(q.entry.symbol, tip: tip)
                         } label: {
-                            Label("聽標準發音", systemImage: "speaker.wave.2.fill")
-                                .font(.system(size: 16, weight: .bold, design: .rounded))
+                            Label(isCompact ? "標準發音" : "聽標準發音", systemImage: "speaker.wave.2.fill")
+                                .font(.system(size: isCompact ? 13 : 16, weight: .bold, design: .rounded))
                                 .foregroundStyle(.white)
-                                .padding(.horizontal, 14)
-                                .padding(.vertical, 12)
+                                .padding(.horizontal, isCompact ? 10 : 14)
+                                .padding(.vertical, isCompact ? 10 : 12)
                                 .background(Capsule().fill(AppTheme.navy))
                         }
 
                         Button {
                             retrySpeaking(target: q.entry)
                         } label: {
-                            Label("再唸一次", systemImage: "arrow.counterclockwise")
-                                .font(.system(size: 16, weight: .bold, design: .rounded))
+                            Label(isCompact ? "再唸一次" : "再唸一次", systemImage: "arrow.counterclockwise")
+                                .font(.system(size: isCompact ? 13 : 16, weight: .bold, design: .rounded))
                                 .foregroundStyle(.white)
-                                .padding(.horizontal, 14)
-                                .padding(.vertical, 12)
+                                .padding(.horizontal, isCompact ? 10 : 14)
+                                .padding(.vertical, isCompact ? 10 : 12)
                                 .background(Capsule().fill(AppTheme.hintOrange))
                         }
                     }
                 }
             }
-            .padding(24)
+            .padding(isCompact ? 16 : 24)
             .handbookCard()
 
             let guideCard = Group {
@@ -690,7 +728,7 @@ struct QuizView: View {
                             .font(.system(size: 14, design: .rounded))
                             .foregroundStyle(AppTheme.mutedText.opacity(0.8))
                     }
-                    .frame(maxWidth: .infinity, minHeight: 356)
+                    .frame(maxWidth: .infinity, minHeight: isCompact ? 180 : 356)
                     .padding(18)
                     .background(
                         RoundedRectangle(cornerRadius: 24, style: .continuous)
@@ -704,7 +742,7 @@ struct QuizView: View {
             }
             .animation(.easeInOut(duration: 0.25), value: questionAnswered)
 
-            if isLandscape {
+            if isLandscape && !isCompact {
                 HStack(alignment: .center, spacing: 20) {
                     practiceCard
                         .frame(maxWidth: 620)
@@ -713,13 +751,16 @@ struct QuizView: View {
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                VStack(spacing: 16) {
-                    practiceCard
-                        .frame(maxWidth: 560)
-                    guideCard
-                        .frame(maxWidth: 560)
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: isCompact ? 12 : 16) {
+                        practiceCard
+                            .frame(maxWidth: 560)
+                        guideCard
+                            .frame(maxWidth: 560)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 2)
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
     }
@@ -727,115 +768,119 @@ struct QuizView: View {
     // MARK: - Summary
 
     private var summaryView: some View {
-        VStack(spacing: 22) {
-            Spacer(minLength: 0)
+        ScrollView(showsIndicators: false) {
+            VStack(spacing: isCompact ? 16 : 22) {
+                if !isCompact { Spacer(minLength: 0) }
 
-            VStack(spacing: 20) {
-                Text("測驗完成！")
-                    .font(.system(size: 32, weight: .bold, design: .rounded))
-                    .foregroundStyle(AppTheme.navy)
+                VStack(spacing: isCompact ? 16 : 20) {
+                    Text("測驗完成！")
+                        .font(.system(size: isCompact ? 26 : 32, weight: .bold, design: .rounded))
+                        .foregroundStyle(AppTheme.navy)
 
-                HStack(spacing: 36) {
-                    VStack(spacing: 4) {
-                        Text("\(correctAnswers) / \(questions.count)")
-                            .font(.system(size: 52, weight: .black, design: .rounded))
-                            .foregroundStyle(correctAnswers == questions.count ? AppTheme.successGreen : AppTheme.navy)
-                        Text("通過題數")
-                            .font(.system(size: 15, weight: .bold, design: .rounded))
-                            .foregroundStyle(AppTheme.mutedText)
+                    HStack(spacing: isCompact ? 28 : 36) {
+                        VStack(spacing: 4) {
+                            Text("\(correctAnswers) / \(questions.count)")
+                                .font(.system(size: isCompact ? 38 : 52, weight: .black, design: .rounded))
+                                .foregroundStyle(correctAnswers == questions.count ? AppTheme.successGreen : AppTheme.navy)
+                            Text("通過題數")
+                                .font(.system(size: isCompact ? 13 : 15, weight: .bold, design: .rounded))
+                                .foregroundStyle(AppTheme.mutedText)
+                        }
+
+                        VStack(spacing: 4) {
+                            Text("\(averageScore) 分")
+                                .font(.system(size: isCompact ? 38 : 52, weight: .black, design: .rounded))
+                                .foregroundStyle(averageScore >= 75 ? AppTheme.successGreen : AppTheme.hintOrange)
+                            Text("平均分數")
+                                .font(.system(size: isCompact ? 13 : 15, weight: .bold, design: .rounded))
+                                .foregroundStyle(AppTheme.mutedText)
+                        }
                     }
 
-                    VStack(spacing: 4) {
-                        Text("\(averageScore) 分")
-                            .font(.system(size: 52, weight: .black, design: .rounded))
-                            .foregroundStyle(averageScore >= 75 ? AppTheme.successGreen : AppTheme.hintOrange)
-                        Text("平均分數")
-                            .font(.system(size: 15, weight: .bold, design: .rounded))
-                            .foregroundStyle(AppTheme.mutedText)
-                    }
-                }
-
-                if !newlyMastered.isEmpty {
-                    VStack(spacing: 10) {
-                        Text("🎉 新熟練的注音（之後改為低機率偶爾複習）")
-                            .font(.system(size: 17, weight: .bold, design: .rounded))
-                            .foregroundStyle(AppTheme.successGreen)
-                        HStack(spacing: 12) {
-                            ForEach(newlyMastered) { entry in
-                                Text(entry.symbol)
-                                    .font(.system(size: 30, weight: .bold))
-                                    .foregroundStyle(AppTheme.successGreen)
-                                    .frame(width: 56, height: 56)
-                                    .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(AppTheme.successGreenLight))
+                    if !newlyMastered.isEmpty {
+                        VStack(spacing: 10) {
+                            Text("🎉 新熟練的注音（之後改為低機率偶爾複習）")
+                                .font(.system(size: isCompact ? 14 : 17, weight: .bold, design: .rounded))
+                                .foregroundStyle(AppTheme.successGreen)
+                                .multilineTextAlignment(.center)
+                            LazyVGrid(columns: [GridItem(.adaptive(minimum: 52), spacing: 10)], spacing: 10) {
+                                ForEach(newlyMastered) { entry in
+                                    Text(entry.symbol)
+                                        .font(.system(size: 28, weight: .bold))
+                                        .foregroundStyle(AppTheme.successGreen)
+                                        .frame(width: 52, height: 52)
+                                        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(AppTheme.successGreenLight))
+                                }
                             }
                         }
                     }
-                }
 
-                if !missedEntries.isEmpty {
-                    VStack(spacing: 12) {
-                        Text("需要多練習的注音")
-                            .font(.system(size: 17, weight: .bold, design: .rounded))
-                            .foregroundStyle(AppTheme.hintOrange)
-                        HStack(spacing: 12) {
-                            ForEach(missedEntries) { entry in
-                                VStack(spacing: 4) {
-                                    Text(entry.symbol)
-                                        .font(.system(size: 28, weight: .bold))
-                                        .foregroundStyle(AppTheme.hintOrange)
-                                    Text(entry.word)
-                                        .font(.system(size: 12, weight: .semibold, design: .rounded))
-                                        .foregroundStyle(AppTheme.mutedText)
+                    if !missedEntries.isEmpty {
+                        VStack(spacing: 12) {
+                            Text("需要多練習的注音")
+                                .font(.system(size: isCompact ? 15 : 17, weight: .bold, design: .rounded))
+                                .foregroundStyle(AppTheme.hintOrange)
+                            LazyVGrid(columns: [GridItem(.adaptive(minimum: 64), spacing: 10)], spacing: 10) {
+                                ForEach(missedEntries) { entry in
+                                    VStack(spacing: 3) {
+                                        Text(entry.symbol)
+                                            .font(.system(size: 26, weight: .bold))
+                                            .foregroundStyle(AppTheme.hintOrange)
+                                        Text(entry.word)
+                                            .font(.system(size: 11, weight: .semibold, design: .rounded))
+                                            .foregroundStyle(AppTheme.mutedText)
+                                    }
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 8)
+                                    .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(AppTheme.hintOrangeLight))
                                 }
-                                .padding(.horizontal, 12)
-                                .padding(.vertical, 8)
-                                .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(AppTheme.hintOrangeLight))
                             }
+
+                            Button {
+                                onPracticeMissed(missedEntries)
+                            } label: {
+                                Label("馬上去練習這些注音", systemImage: "pencil.and.outline")
+                                    .font(.system(size: isCompact ? 16 : 18, weight: .bold, design: .rounded))
+                                    .foregroundStyle(.white)
+                                    .padding(.horizontal, 20)
+                                    .padding(.vertical, 12)
+                                    .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(AppTheme.hintOrange))
+                            }
+                        }
+                    }
+
+                    HStack(spacing: isCompact ? 12 : 16) {
+                        Button {
+                            phase = .setup
+                        } label: {
+                            Label("再考一次", systemImage: "arrow.counterclockwise")
+                                .font(.system(size: isCompact ? 16 : 18, weight: .bold, design: .rounded))
+                                .foregroundStyle(AppTheme.navy)
+                                .padding(.horizontal, isCompact ? 18 : 22)
+                                .padding(.vertical, isCompact ? 12 : 14)
+                                .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(AppTheme.navyLight))
                         }
 
                         Button {
-                            onPracticeMissed(missedEntries)
+                            onClose()
                         } label: {
-                            Label("馬上去練習這些注音", systemImage: "pencil.and.outline")
-                                .font(.system(size: 18, weight: .bold, design: .rounded))
+                            Label("回首頁", systemImage: "house.fill")
+                                .font(.system(size: isCompact ? 16 : 18, weight: .bold, design: .rounded))
                                 .foregroundStyle(.white)
-                                .padding(.horizontal, 24)
-                                .padding(.vertical, 12)
-                                .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(AppTheme.hintOrange))
+                                .padding(.horizontal, isCompact ? 18 : 22)
+                                .padding(.vertical, isCompact ? 12 : 14)
+                                .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(AppTheme.navy))
                         }
                     }
+                    .padding(.top, 4)
                 }
+                .padding(isCompact ? 20 : 32)
+                .frame(maxWidth: 720)
+                .handbookCard()
 
-                HStack(spacing: 16) {
-                    Button {
-                        phase = .setup
-                    } label: {
-                        Label("再考一次", systemImage: "arrow.counterclockwise")
-                            .font(.system(size: 18, weight: .bold, design: .rounded))
-                            .foregroundStyle(AppTheme.navy)
-                            .padding(.horizontal, 22)
-                            .padding(.vertical, 14)
-                            .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(AppTheme.navyLight))
-                    }
-
-                    Button {
-                        onClose()
-                    } label: {
-                        Label("回首頁", systemImage: "house.fill")
-                            .font(.system(size: 18, weight: .bold, design: .rounded))
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, 22)
-                            .padding(.vertical, 14)
-                            .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(AppTheme.navy))
-                    }
-                }
-                .padding(.top, 8)
+                if !isCompact { Spacer(minLength: 0) }
             }
-            .padding(32)
-            .frame(maxWidth: 720)
-            .handbookCard()
-
-            Spacer(minLength: 0)
+            .frame(maxWidth: .infinity)
         }
     }
 
@@ -919,7 +964,7 @@ struct QuizView: View {
             if !missedEntries.contains(where: { $0.symbol == entry.symbol }) {
                 missedEntries.append(entry)
             }
-            speech.speak("得分 \(score) 分，這是\(entry.symbol)", rate: 0.42)
+            speech.speakScoreWithSymbol(score: score, symbol: entry.symbol)
         }
     }
 

@@ -149,9 +149,11 @@ struct ArticulationSpec {
 /// Animated sagittal (side-view) mouth, tongue, lips, teeth & airflow coaching card.
 /// Fixed height & layout so it never shifts or jumps while animating.
 struct PronunciationGuideView: View {
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     let symbol: String
     var onPlayStandard: () -> Void
 
+    private var isCompact: Bool { horizontalSizeClass == .compact }
     private var spec: ArticulationSpec { ArticulationSpec.spec(for: symbol) }
 
     var body: some View {
@@ -179,7 +181,7 @@ struct PronunciationGuideView: View {
                 }
             }
             .frame(maxWidth: .infinity)
-            .frame(height: 192)
+            .frame(height: isCompact ? 158 : 192)
             .background(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
                     .fill(Color(red: 0.96, green: 0.97, blue: 0.99))
@@ -204,11 +206,11 @@ struct PronunciationGuideView: View {
 
             // Kid-friendly 1–2 line tip (fixed height to prevent layout jumping)
             Text(spec.tip)
-                .font(.system(size: 15, weight: .semibold, design: .rounded))
+                .font(.system(size: isCompact ? 14 : 15, weight: .semibold, design: .rounded))
                 .foregroundStyle(AppTheme.ink)
                 .multilineTextAlignment(.center)
                 .lineSpacing(3)
-                .frame(maxWidth: .infinity, minHeight: 46, maxHeight: 62)
+                .frame(maxWidth: .infinity, minHeight: isCompact ? 38 : 46, maxHeight: 62)
 
             Button(action: onPlayStandard) {
                 Label("再聽標準「\(symbol)」", systemImage: "speaker.wave.2.fill")
@@ -219,7 +221,7 @@ struct PronunciationGuideView: View {
                     .background(Capsule().fill(AppTheme.successGreen))
             }
         }
-        .padding(18)
+        .padding(isCompact ? 14 : 18)
         .handbookCard()
     }
 

@@ -8,6 +8,10 @@ import BopomofoCore
 struct PracticeView: View {
     @EnvironmentObject private var speech: SpeechService
     @EnvironmentObject private var appState: AppState
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    private var isCompact: Bool { horizontalSizeClass == .compact }
+    private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
 
     var initialEntries: [BopomofoEntry]? = nil
     var onClose: (() -> Void)? = nil
@@ -39,43 +43,56 @@ struct PracticeView: View {
     }
 
     var body: some View {
-        ZStack {
-            AppTheme.paperBackground.ignoresSafeArea()
+        VStack(spacing: isCompact ? 8 : 12) {
+            topBar
 
-            VStack(spacing: 12) {
-                topBar
-
-                GeometryReader { proxy in
-                    let isLandscape = proxy.size.width > proxy.size.height
-                    if isLandscape {
-                        HStack(spacing: 20) {
-                            landscapeInfoCard
-                                .frame(width: min(400, proxy.size.width * 0.36))
-                                .frame(maxHeight: .infinity)
-                            writingArea(availableSize: CGSize(
-                                width: proxy.size.width - min(400, proxy.size.width * 0.36) - 60,
-                                height: proxy.size.height
-                            ))
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        }
-                        .padding(.horizontal, 20)
-                    } else {
-                        VStack(spacing: 14) {
-                            portraitInfoCard
-                            writingArea(availableSize: CGSize(
-                                width: proxy.size.width - 36,
-                                height: max(280, proxy.size.height - 238)
-                            ))
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        }
-                        .padding(.horizontal, 18)
+            GeometryReader { proxy in
+                let isLandscape = proxy.size.width > proxy.size.height
+                if isLandscape && !isCompact {
+                    HStack(spacing: 20) {
+                        landscapeInfoCard
+                            .frame(width: min(400, proxy.size.width * 0.36))
+                            .frame(maxHeight: .infinity)
+                        writingArea(availableSize: CGSize(
+                            width: proxy.size.width - min(400, proxy.size.width * 0.36) - 60,
+                            height: proxy.size.height
+                        ))
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                     }
+                    .padding(.horizontal, 20)
+                } else if isCompact {
+                    let cardHeight: CGFloat = 172
+                    VStack(spacing: 10) {
+                        phoneInfoCard
+                            .frame(height: cardHeight)
+                        writingArea(availableSize: CGSize(
+                            width: proxy.size.width - 24,
+                            height: max(220, proxy.size.height - cardHeight - 12)
+                        ))
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    }
+                    .padding(.horizontal, 12)
+                } else {
+                    VStack(spacing: 14) {
+                        portraitInfoCard
+                        writingArea(availableSize: CGSize(
+                            width: proxy.size.width - 36,
+                            height: max(280, proxy.size.height - 238)
+                        ))
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    }
+                    .padding(.horizontal, 18)
                 }
-
-                symbolStrip
             }
-            .padding(.top, 10)
-            .padding(.bottom, 8)
+            .clipped()
+
+            symbolStrip
+        }
+        .padding(.top, isCompact ? 10 : 12)
+        .padding(.bottom, isCompact ? 10 : 8)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background {
+            AppTheme.paperBackground.ignoresSafeArea()
         }
         .onAppear {
             if let initialEntries, !initialEntries.isEmpty {
@@ -94,58 +111,69 @@ struct PracticeView: View {
     // MARK: - Top Bar
 
     private var topBar: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: isCompact ? 6 : 10) {
             if let onClose {
                 Button {
                     cancelPendingAutoClear()
                     onClose()
                 } label: {
-                    Label("回首頁", systemImage: "chevron.left")
-                        .font(.system(size: 16, weight: .semibold, design: .rounded))
+                    Label(isCompact ? "返回" : "回首頁", systemImage: "chevron.left")
+                        .font(.system(size: isCompact ? 14 : 16, weight: .semibold, design: .rounded))
                         .foregroundStyle(AppTheme.navy)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 7)
+                        .padding(.horizontal, isCompact ? 10 : 12)
+                        .padding(.vertical, isCompact ? 6 : 7)
                         .background(Capsule().fill(AppTheme.navyLight))
                 }
+                .fixedSize()
             }
 
             if initialEntries == nil {
-                HStack(spacing: 6) {
-                    filterPill(title: "全部", category: nil)
-                    ForEach(BopomofoCategory.allCases) { cat in
-                        filterPill(title: cat.title, category: cat)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: isCompact ? 5 : 6) {
+                        filterPill(title: "全部", category: nil)
+                        ForEach(BopomofoCategory.allCases) { cat in
+                            filterPill(title: cat.title, category: cat)
+                        }
                     }
                 }
             } else {
-                Text("複習錯誤注音（共 \(entries.count) 個）")
-                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                Text("複習（\(entries.count) 個）")
+                    .font(.system(size: isCompact ? 14 : 16, weight: .bold, design: .rounded))
                     .foregroundStyle(AppTheme.hintOrange)
+                    .lineLimit(1)
             }
 
-            Spacer()
+            if !isCompact { Spacer() }
 
             if initialEntries == nil {
                 Button {
                     isShuffled.toggle()
                     reloadEntries()
                 } label: {
-                    Label(isShuffled ? "隨機" : "標準", systemImage: isShuffled ? "shuffle" : "list.number")
-                        .font(.system(size: 15, weight: .semibold, design: .rounded))
-                        .foregroundStyle(isShuffled ? .white : AppTheme.navy)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 7)
-                        .background(Capsule().fill(isShuffled ? AppTheme.navy : AppTheme.navyLight))
+                    Group {
+                        if isCompact {
+                            Image(systemName: isShuffled ? "shuffle" : "list.number")
+                        } else {
+                            Label(isShuffled ? "隨機" : "標準", systemImage: isShuffled ? "shuffle" : "list.number")
+                        }
+                    }
+                    .font(.system(size: isCompact ? 14 : 15, weight: .semibold, design: .rounded))
+                    .foregroundStyle(isShuffled ? .white : AppTheme.navy)
+                    .padding(.horizontal, isCompact ? 9 : 12)
+                    .padding(.vertical, isCompact ? 6 : 7)
+                    .background(Capsule().fill(isShuffled ? AppTheme.navy : AppTheme.navyLight))
                 }
+                .fixedSize()
             }
 
             Text("\(currentIndex + 1)/\(entries.count)")
-                .font(.system(size: 16, weight: .bold, design: .rounded))
+                .font(.system(size: isCompact ? 13 : 16, weight: .bold, design: .rounded))
                 .foregroundStyle(AppTheme.mutedText)
                 .monospacedDigit()
-                .frame(minWidth: 48, alignment: .trailing)
+                .frame(minWidth: isCompact ? 38 : 48, alignment: .trailing)
         }
-        .padding(.horizontal, 18)
-        .frame(height: 40)
+        .padding(.horizontal, isCompact ? 12 : 18)
+        .frame(height: isCompact ? 36 : 40)
     }
 
     private func filterPill(title: String, category: BopomofoCategory?) -> some View {
@@ -155,13 +183,86 @@ struct PracticeView: View {
             reloadEntries()
         } label: {
             Text(title)
-                .font(.system(size: 15, weight: .bold, design: .rounded))
+                .font(.system(size: isCompact ? 13 : 15, weight: .bold, design: .rounded))
                 .foregroundStyle(selected ? .white : AppTheme.navy)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 6)
+                .padding(.horizontal, isCompact ? 9 : 12)
+                .padding(.vertical, isCompact ? 5 : 6)
                 .background(Capsule().fill(selected ? AppTheme.navy : Color.white))
                 .overlay(Capsule().stroke(AppTheme.navy.opacity(0.2), lineWidth: 1))
         }
+        .fixedSize()
+    }
+
+    // MARK: - iPhone Compact Info Card
+
+    private var phoneInfoCard: some View {
+        VStack(spacing: 8) {
+            HStack(alignment: .center, spacing: 10) {
+                Text(currentEntry.symbol)
+                    .font(.system(size: 62, weight: .bold))
+                    .foregroundStyle(AppTheme.navy)
+                    .frame(width: 72)
+
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: 6) {
+                        Text(currentEntry.emoji)
+                            .font(.system(size: 24))
+                        Text(currentEntry.word)
+                            .font(.system(size: 20, weight: .bold, design: .rounded))
+                            .foregroundStyle(AppTheme.ink)
+                        Text("(\(currentEntry.strokeCount)筆)")
+                            .font(.system(size: 12, weight: .semibold, design: .rounded))
+                            .foregroundStyle(AppTheme.mutedText)
+                    }
+                    HStack(spacing: 6) {
+                        ForEach(currentEntry.syllables) { syllable in
+                            ZhuyinSyllableView(
+                                syllable: syllable,
+                                highlightSymbol: currentEntry.symbol,
+                                scale: 0.62
+                            )
+                        }
+                    }
+                }
+
+                Spacer(minLength: 2)
+
+                VStack(spacing: 6) {
+                    Button {
+                        speech.speakSymbol(currentEntry.symbol)
+                    } label: {
+                        Label("注音", systemImage: "speaker.wave.2.fill")
+                            .font(.system(size: 12, weight: .bold, design: .rounded))
+                            .foregroundStyle(.white)
+                            .frame(width: 72)
+                            .padding(.vertical, 6)
+                            .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AppTheme.navy))
+                    }
+                    Button {
+                        speech.speakWord(currentEntry.word)
+                    } label: {
+                        Label("詞語", systemImage: "text.bubble.fill")
+                            .font(.system(size: 12, weight: .bold, design: .rounded))
+                            .foregroundStyle(AppTheme.navy)
+                            .frame(width: 72)
+                            .padding(.vertical, 6)
+                            .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AppTheme.navyLight))
+                    }
+                }
+            }
+
+            HStack(spacing: 8) {
+                strokeHintBox
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 50)
+                scoreChip(title: "本次", score: lastScore, compact: true)
+                    .frame(width: 72, height: 50)
+                scoreChip(title: "最高", score: bestScore, compact: true)
+                    .frame(width: 72, height: 50)
+            }
+        }
+        .padding(12)
+        .handbookCard(cornerRadius: 20)
     }
 
     // MARK: - Portrait Compact Info Card (leaves maximum room for huge writing canvas)
@@ -325,29 +426,31 @@ struct PracticeView: View {
     }
 
     private var strokeHintBox: some View {
-        HStack(alignment: .center, spacing: 10) {
+        HStack(alignment: .center, spacing: isCompact ? 6 : 10) {
             if currentStrokeIndex < currentEntry.strokeCount {
                 Text("\(currentStrokeIndex + 1)")
-                    .font(.system(size: 14, weight: .bold, design: .rounded))
+                    .font(.system(size: isCompact ? 12 : 14, weight: .bold, design: .rounded))
                     .foregroundStyle(.white)
-                    .frame(width: 24, height: 24)
+                    .frame(width: isCompact ? 20 : 24, height: isCompact ? 20 : 24)
                     .background(Circle().fill(AppTheme.hintOrange))
                 Text(currentEntry.strokes[currentStrokeIndex].hint)
-                    .font(.system(size: 15, weight: .medium, design: .rounded))
+                    .font(.system(size: isCompact ? 11.5 : 15, weight: .medium, design: .rounded))
                     .foregroundStyle(AppTheme.ink)
                     .lineLimit(2)
+                    .minimumScaleFactor(0.8)
             } else {
                 Image(systemName: "checkmark.circle.fill")
-                    .font(.system(size: 22))
+                    .font(.system(size: isCompact ? 18 : 22))
                     .foregroundStyle(AppTheme.successGreen)
                 Text("寫完成囉！1 秒後自動清空再寫一次")
-                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                    .font(.system(size: isCompact ? 12 : 15, weight: .bold, design: .rounded))
                     .foregroundStyle(AppTheme.successGreen)
                     .lineLimit(2)
+                    .minimumScaleFactor(0.85)
             }
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, isCompact ? 8 : 12)
         .frame(maxHeight: .infinity)
         .background(
             RoundedRectangle(cornerRadius: 14, style: .continuous)
@@ -394,47 +497,55 @@ struct PracticeView: View {
     // MARK: - Writing Area (maximizes square canvas with zero jumping)
 
     private func writingArea(availableSize: CGSize) -> some View {
-        let reservedVertical: CGFloat = 128 // feedback banner (48) + bottom actions (48) + spacing (32)
-        let canvasSide = max(240, min(availableSize.width, availableSize.height - reservedVertical, 580))
+        let feedbackH: CGFloat = isCompact ? 40 : 48
+        let actionsH: CGFloat = isCompact ? 42 : 48
+        let gap: CGFloat = isCompact ? 8 : 12
+        let reservedVertical: CGFloat = feedbackH + actionsH + gap * 2 + 4
+        let canvasSide = max(210, min(availableSize.width, availableSize.height - reservedVertical, 580))
 
-        return VStack(spacing: 12) {
+        return VStack(spacing: gap) {
             // Fixed-height feedback bar + trace toggle
-            HStack(spacing: 10) {
+            HStack(spacing: isCompact ? 6 : 10) {
                 Image(systemName: feedbackIsError ? "exclamationmark.triangle.fill" : (currentStrokeIndex >= currentEntry.strokeCount ? "star.fill" : "pencil.tip"))
+                    .font(.system(size: isCompact ? 13 : 16))
                     .foregroundStyle(feedbackIsError ? AppTheme.hintOrange : (currentStrokeIndex >= currentEntry.strokeCount ? AppTheme.successGreen : AppTheme.navy))
-                Text(feedbackMessage ?? "從橘色亮點 ① 開始寫「\(currentEntry.symbol)」，寫完 1 秒後自動清空")
-                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                Text(feedbackMessage ?? (isCompact ? "從 ① 開始寫「\(currentEntry.symbol)」" : "從橘色亮點 ① 開始寫「\(currentEntry.symbol)」，寫完 1 秒後自動清空"))
+                    .font(.system(size: isCompact ? 13 : 16, weight: .bold, design: .rounded))
                     .foregroundStyle(feedbackIsError ? AppTheme.hintOrange : (currentStrokeIndex >= currentEntry.strokeCount ? AppTheme.successGreen : AppTheme.ink))
                     .lineLimit(1)
-                    .minimumScaleFactor(0.85)
-                Spacer()
-                Button {
-                    pencilOnly.toggle()
-                } label: {
-                    HStack(spacing: 4) {
-                        Image(systemName: pencilOnly ? "applepencil.tip" : "hand.draw")
-                            .font(.system(size: 13, weight: .bold))
-                        Text(pencilOnly ? "僅用筆" : "筆＋手")
-                            .font(.system(size: 13, weight: .bold, design: .rounded))
+                    .minimumScaleFactor(0.8)
+                Spacer(minLength: 4)
+                if isPad {
+                    Button {
+                        pencilOnly.toggle()
+                    } label: {
+                        HStack(spacing: 4) {
+                            Image(systemName: pencilOnly ? "applepencil.tip" : "hand.draw")
+                                .font(.system(size: 13, weight: .bold))
+                            Text(pencilOnly ? "僅用筆" : "筆＋手")
+                                .font(.system(size: 13, weight: .bold, design: .rounded))
+                        }
+                        .foregroundStyle(pencilOnly ? .white : AppTheme.navy)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(Capsule().fill(pencilOnly ? AppTheme.navy : AppTheme.navyLight))
                     }
-                    .foregroundStyle(pencilOnly ? .white : AppTheme.navy)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
-                    .background(Capsule().fill(pencilOnly ? AppTheme.navy : AppTheme.navyLight))
+                    .fixedSize()
                 }
-                .fixedSize()
 
-                HStack(spacing: 6) {
+                HStack(spacing: 4) {
                     Toggle("描紅", isOn: $showTraceToggle)
                         .toggleStyle(.switch)
                         .labelsHidden()
+                        .scaleEffect(isCompact ? 0.8 : 1.0)
                     Text("描紅")
-                        .font(.system(size: 14, weight: .bold, design: .rounded))
+                        .font(.system(size: isCompact ? 12 : 14, weight: .bold, design: .rounded))
                         .foregroundStyle(AppTheme.mutedText)
                 }
+                .fixedSize()
             }
-            .padding(.horizontal, 14)
-            .frame(height: 48)
+            .padding(.horizontal, isCompact ? 10 : 14)
+            .frame(height: feedbackH)
             .background(
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
                     .fill(feedbackIsError ? AppTheme.hintOrangeLight : (currentStrokeIndex >= currentEntry.strokeCount ? AppTheme.successGreenLight : Color.white))
@@ -460,15 +571,15 @@ struct PracticeView: View {
             .frame(width: canvasSide, height: canvasSide)
 
             // Bottom action buttons (fixed height, never overlaps symbol strip)
-            HStack(spacing: 14) {
+            HStack(spacing: isCompact ? 8 : 14) {
                 Button {
                     goPrevious()
                 } label: {
                     Label("上一個", systemImage: "arrow.left")
-                        .font(.system(size: 17, weight: .bold, design: .rounded))
+                        .font(.system(size: isCompact ? 14 : 17, weight: .bold, design: .rounded))
                         .foregroundStyle(AppTheme.navy)
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 11)
+                        .padding(.horizontal, isCompact ? 14 : 20)
+                        .padding(.vertical, isCompact ? 9 : 11)
                         .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(AppTheme.navyLight))
                 }
                 .disabled(currentIndex == 0)
@@ -477,11 +588,11 @@ struct PracticeView: View {
                 Button {
                     clearCanvasOnly()
                 } label: {
-                    Label("清空重寫", systemImage: "arrow.counterclockwise")
-                        .font(.system(size: 17, weight: .bold, design: .rounded))
+                    Label(isCompact ? "重寫" : "清空重寫", systemImage: "arrow.counterclockwise")
+                        .font(.system(size: isCompact ? 14 : 17, weight: .bold, design: .rounded))
                         .foregroundStyle(AppTheme.ink)
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 11)
+                        .padding(.horizontal, isCompact ? 14 : 20)
+                        .padding(.vertical, isCompact ? 9 : 11)
                         .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.white))
                         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(AppTheme.gridBorder, lineWidth: 1))
                 }
@@ -489,15 +600,15 @@ struct PracticeView: View {
                 Button {
                     goNext()
                 } label: {
-                    Label(currentIndex + 1 < entries.count ? "下一個" : "完成練習", systemImage: "arrow.right")
-                        .font(.system(size: 17, weight: .bold, design: .rounded))
+                    Label(currentIndex + 1 < entries.count ? "下一個" : "完成", systemImage: "arrow.right")
+                        .font(.system(size: isCompact ? 14 : 17, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
-                        .padding(.horizontal, 22)
-                        .padding(.vertical, 11)
+                        .padding(.horizontal, isCompact ? 16 : 22)
+                        .padding(.vertical, isCompact ? 9 : 11)
                         .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(AppTheme.navy))
                 }
             }
-            .frame(height: 48)
+            .frame(height: actionsH)
         }
     }
 

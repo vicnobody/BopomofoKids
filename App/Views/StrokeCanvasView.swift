@@ -22,9 +22,13 @@ struct StrokeCanvasView: View {
     @State private var activePoints: [CGPoint] = []
     @State private var rejectedStroke: [CGPoint] = []
     @State private var pulsePhase: Bool = false
-    /// Automatically flips to true on the first Apple Pencil touch so resting palms/fingers
-    /// are completely ignored. Can also be toggled by the parent via `pencilOnly`.
+    /// Automatically flips to true on the first Apple Pencil touch on iPad so resting palms/fingers
+    /// are completely ignored. Always disabled on iPhone (no Apple Pencil hardware).
     @AppStorage("com.bopomofokids.pencilOnly") private var pencilOnly: Bool = false
+
+    private var effectivePencilOnly: Bool {
+        UIDevice.current.userInterfaceIdiom == .pad && pencilOnly
+    }
 
     private let validator = StrokeValidator()
 
@@ -64,6 +68,9 @@ struct StrokeCanvasView: View {
                     }
                     .allowsHitTesting(false)
 
+                    let dotSize: CGFloat = min(size.width, size.height) < 320 ? 22 : 26
+                    let pulseMin: CGFloat = dotSize + 6
+                    let pulseMax: CGFloat = dotSize + 20
                     // Start dot badge overlay (①, ②, ...) also behind active user ink
                     if (showStrokeGuide || highlightErrorStroke),
                        currentStrokeIndex < entry.strokes.count {
@@ -72,12 +79,12 @@ struct StrokeCanvasView: View {
                         ZStack {
                             Circle()
                                 .fill(AppTheme.hintOrange.opacity(highlightErrorStroke ? 0.30 : 0.18))
-                                .frame(width: pulsePhase ? 48 : 32, height: pulsePhase ? 48 : 32)
+                                .frame(width: pulsePhase ? pulseMax : pulseMin, height: pulsePhase ? pulseMax : pulseMin)
                             Circle()
                                 .fill(AppTheme.hintOrange.opacity(0.92))
-                                .frame(width: 26, height: 26)
+                                .frame(width: dotSize, height: dotSize)
                             Text("\(expected.id)")
-                                .font(.system(size: 14, weight: .bold, design: .rounded))
+                                .font(.system(size: dotSize * 0.54, weight: .bold, design: .rounded))
                                 .foregroundStyle(.white)
                         }
                         .position(startPt)
@@ -102,9 +109,9 @@ struct StrokeCanvasView: View {
                 .allowsHitTesting(false)
                 // 5. Transparent UIKit touch capture layer (Apple Pencil priority + palm/finger rejection)
                 PencilTouchCaptureView(
-                    pencilOnly: pencilOnly,
+                    pencilOnly: effectivePencilOnly,
                     onPencilDetected: {
-                        if !pencilOnly {
+                        if UIDevice.current.userInterfaceIdiom == .pad, !pencilOnly {
                             pencilOnly = true
                         }
                     },
